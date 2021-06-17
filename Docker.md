@@ -66,3 +66,34 @@ TriggeredBy: ● docker.socket
 Jun 16 23:02:56 frank dockerd[3754]: time="2021-06-16T23:02:56.304408762Z" level>
 ```
 
+## Configurando o comandos Docker para usar sem ser usuário _root_
+
+Por padrão, os comandos do Docker só podem ser usados pelo usuário _root_ ou pelo usuário no grupo _doocker_, o qual é criado automaticamente no processo de instalação do Docker.
+Se o usuário executar o comando docker sem o prefixar com o sudo ou não estando no grupo _docker_, o seguinte resultado sera exibido:
+```bash
+docker: Cannot connect to the Docker daemon. Is the docker daemon running on this host?.
+See 'docker run --help'.
+```
+Use o seguinte comando para adicionar um nome de usuário no grupo docker:
+```bash
+# usermod -aG docker ${USER}
+```
+
+Para inscrever o novo membro ao grupo é necessário deslogar e logar novamente no server, ou usar o seguinte comando:
+```bash
+$ su - ${USER}
+```
+
+Confirme que seu usuário está adicionado ao grupo _docker_ com o seguinte comando:
+```bash
+$ id - ${USER}
+```
+
+```bash
+sammy sudo docker
+```
+
+Para adicionar um usuário ao grupo _docker_ com o qual você não esta logado, declare o nome do usuário explicitamente usando o seguinte comando:
+```bash
+$ sudo usermod -aG docker username
+```
